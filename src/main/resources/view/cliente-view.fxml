@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.ClienteController" prefWidth="900" prefHeight="600">
+    <padding>
+        <Insets top="12" right="12" bottom="12" left="12"/>
+    </padding>
+
+    <top>
+        <VBox spacing="10">
+            <Label text="Registro de clientes" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <GridPane hgap="10" vgap="8">
+                <Label text="DNI:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtDni" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Nombres:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtNombres" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="Apellidos:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtApellidos" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Teléfono:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtTelefono" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <Label text="Correo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCorreo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Dirección:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtDireccion" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                <Label text="Estado:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbEstado" prefWidth="150" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="8">
+                <Button fx:id="btnNuevo" text="Nuevo" onAction="#onNuevo"/>
+                <Button fx:id="btnGuardar" text="Guardar" onAction="#onGuardar"/>
+                <Button fx:id="btnActualizar" text="Actualizar" onAction="#onActualizar"/>
+                <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar"/>
+                <Button fx:id="btnLimpiar" text="Limpiar" onAction="#onLimpiar"/>
+            </HBox>
+
+            <HBox spacing="8">
+                <TextField fx:id="txtBuscar" promptText="Buscar por DNI, nombres o apellidos" prefWidth="350"/>
+                <Button fx:id="btnBuscar" text="Buscar" onAction="#onBuscar"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tblClientes">
+            <BorderPane.margin>
+                <Insets top="12"/>
+            </BorderPane.margin>
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="colDni" text="DNI" prefWidth="90"/>
+                <TableColumn fx:id="colNombres" text="Nombres" prefWidth="150"/>
+                <TableColumn fx:id="colApellidos" text="Apellidos" prefWidth="150"/>
+                <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="90"/>
+                <TableColumn fx:id="colCorreo" text="Correo" prefWidth="160"/>
+                <TableColumn fx:id="colDireccion" text="Dirección" prefWidth="160"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="70"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>
